@@ -94,8 +94,15 @@ def run():
         url = json.loads(body).get("url", "")
     except Exception:
         pass
-    results.append(leg("checkout_ok", status == 200 and url.startswith("https://checkout.stripe.com/"),
-                       f"HTTP {status}, url host {'checkout.stripe.com' if url.startswith('https://checkout.stripe.com/') else 'NONE'}"))
+    if status is None:
+        # Transport failure: body carries the retry guard's error text.
+        # The Nov 28, 2026 run recorded a bare "HTTP None" here and the
+        # log could not explain itself; a watcher verdict without its
+        # reason is the Nov 26 defect in a second shape. Carry it.
+        detail = f"transport failure, no HTTP response in 3 attempts: {body.strip()[:120]}"
+    else:
+        detail = f"HTTP {status}, url host {'checkout.stripe.com' if url.startswith('https://checkout.stripe.com/') else 'NONE'}"
+    results.append(leg("checkout_ok", status == 200 and url.startswith("https://checkout.stripe.com/"), detail))
 
     status, body = safe_call("POST", "/api/checkout", {"pack_id": "probe-bogus-pack"})
     results.append(leg("checkout_bogus", status == 400 and "pack_not purchasable_here" in body,
