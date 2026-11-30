@@ -89,7 +89,8 @@ var PR_API = "https://zohneuvgkdlwbjldnnlp.supabase.co/functions/v1/parcelready-
           ? "Preview: " + rows.length + " of " + Number(data.sample_total || data.rows.length).toLocaleString() + " rows, the fullest rows of the full file (" + Number(data.full_total).toLocaleString() + " records)" +
             (data.masked ? ", contact details masked on screen" : "") +
             (data.delivered_total ? " · the delivered free sample is " + data.delivered_total + " rows with every field, by email below" : "")
-          : "Preview: " + rows.length + " of " + Number(data.sample_total || data.rows.length).toLocaleString() + " sample rows, drawn from the full file (" + Number(data.full_total).toLocaleString() + " records) under the sample rule (10 percent, 15 at minimum, 50 at most)" +
+          : "Preview: " + rows.length + " of " + Number(data.sample_total || data.rows.length).toLocaleString() + " free-sample rows (the free sample is a " +
+            (data.sample_percent || 10) + "% draw of the full file, capped at " + Number(data.sample_total || data.rows.length).toLocaleString() + " rows; " + Number(data.full_total).toLocaleString() + " records in all)" +
             (data.masked ? ", contact details masked on screen" : "") +
             (data.delivered_total ? " · the delivered free sample is " + data.delivered_total + " rows with every field, by email below" : "");
       }
@@ -129,6 +130,8 @@ var PR_API = "https://zohneuvgkdlwbjldnnlp.supabase.co/functions/v1/parcelready-
       page = p.id + ".html";
     }
     var cover = (document.body.dataset.root === "packs" ? "../" : "") + p.cover;
+    var note = p.price_note;
+    if (p.one_time_price && p.one_time_live) note += ", or " + money(p.one_time_price) + " one time for the current pull";
     return '<article class="card' + (wide ? " card-wide" : "") + '">' +
       '<a href="' + page + '"><img src="' + cover + '" alt="' + p.title + ' data preview cover" loading="lazy" width="' + (p.cover_w || 800) + '" height="' + (p.cover_h || 450) + '"></a>' +
       '<div class="card-body">' +
@@ -137,7 +140,7 @@ var PR_API = "https://zohneuvgkdlwbjldnnlp.supabase.co/functions/v1/parcelready-
       '<p class="tagline">' + p.tagline + "</p>" +
       '<p class="asof">Data as of ' + fmtDate(p.data_as_of) + "<br>" + p.refresh_schedule + "</p>" +
       '<div class="rowline"><span class="rows">' + p.rows_label + '</span>' +
-      '<span class="price">' + money(p.price) + " <small>" + p.price_note + "</small></span></div>" +
+      '<span class="price">' + money(p.price) + " <small>" + note + "</small></span></div>" +
       '<div class="card-links"><a href="' + page + '">See what is inside</a>' +
       '<a href="' + p.sample_url + '" target="_blank" rel="noopener">Free sample</a></div>' +
       "</div></article>";

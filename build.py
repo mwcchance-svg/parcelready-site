@@ -422,11 +422,17 @@ COMPARE = {
 
 def compare_strip(p):
     """The generated comparison strip. Fail closed: no strip when the
-    pack has no one-time price (free packs, subscription products)."""
+    pack has no one-time price (free packs, subscription products
+    with no live one-time pull beside the membership)."""
     price = p.get("price") or 0
-    if (not price or "/month" in (p.get("price_note") or "")
+    # A pack with a live one-time pull beside its membership (today
+    # only Dallas Code Cases) has a true one-time way to own the data,
+    # so the strip's premise holds for it (Relay dispatch, Nov 30, 2026).
+    has_onetime = bool(p.get("one_time_price") and p.get("one_time_live"))
+    if (not price or (not has_onetime and (
+            "/month" in (p.get("price_note") or "")
             or "per month" in (p.get("price_note") or "")
-            or (p.get("store") or {}).get("billing") == "subscription"):
+            or (p.get("store") or {}).get("billing") == "subscription"))):
         return ""
     cls = "trade" if p["family"] == "trade" else "county"
     c = COMPARE[cls]
@@ -439,6 +445,12 @@ def compare_strip(p):
 
 
 def label_source(p):
+    if p["id"] == "free-sample-pack":
+        # The sampler's true provenance (Relay dispatch, Nov 30, 2026):
+        # its rows are drawn from every paid pack in the catalog, not
+        # gathered from business websites like the trade packs.
+        return ("Rows drawn from every paid pack in the catalog, "
+                "each from its own printed source")
     sl = p.get("source_line")
     if sl:
         s = sl.removeprefix("Source: ")
@@ -631,11 +643,18 @@ def buy_button(p):
     if not p.get("price"):
         # The free pack's action is its own sample capture (B8).
         return '<a class="btn btn-gold" href="#sample">Get the free sample pack</a>'
+    note = p["price_note"]
+    if p.get("one_time_price") and p.get("one_time_live"):
+        # Two-way sale parity (Relay dispatch, Nov 30, 2026): where a
+        # live one-time pull sits beside the membership, the first buy
+        # surface states both ways, matching the settled limits copy.
+        note = (f"{note}, or {money(p['one_time_price'])} one time "
+                f"for the current pull")
     if p.get("store", {}).get("mode") == "stripe":
         return (f'<button class="btn btn-gold" type="button" data-checkout="{p["id"]}">'
-                f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(p["price_note"])}</span></button>')
+                f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(note)}</span></button>')
     return (f'<a class="btn btn-gold" href="{esc(p["buy_url"])}" target="_blank" rel="noopener">'
-            f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(p["price_note"])}</span></a>')
+            f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(note)}</span></a>')
 
 
 def county_disclosure(p):
