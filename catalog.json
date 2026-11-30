@@ -400,7 +400,7 @@
    "one_time_live": true,
    "one_time_price": 79,
    "price": 79,
-   "price_note": "per month, refreshed weekly",
+   "price_note": "a month membership that refreshes weekly, or a one-time $79 snapshot of the current file",
    "refresh_schedule": "Refreshed weekly",
    "rows": 7260,
    "rows_label": "7,260 open cases",

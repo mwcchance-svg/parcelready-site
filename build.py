@@ -643,18 +643,11 @@ def buy_button(p):
     if not p.get("price"):
         # The free pack's action is its own sample capture (B8).
         return '<a class="btn btn-gold" href="#sample">Get the free sample pack</a>'
-    note = p["price_note"]
-    if p.get("one_time_price") and p.get("one_time_live"):
-        # Two-way sale parity (Relay dispatch, Nov 30, 2026): where a
-        # live one-time pull sits beside the membership, the first buy
-        # surface states both ways, matching the settled limits copy.
-        note = (f"{note}, or {money(p['one_time_price'])} one time "
-                f"for the current pull")
     if p.get("store", {}).get("mode") == "stripe":
         return (f'<button class="btn btn-gold" type="button" data-checkout="{p["id"]}">'
-                f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(note)}</span></button>')
+                f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(p["price_note"])}</span></button>')
     return (f'<a class="btn btn-gold" href="{esc(p["buy_url"])}" target="_blank" rel="noopener">'
-            f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(note)}</span></a>')
+            f'Buy the full pack, {money(p["price"])} <span class="price-note">{esc(p["price_note"])}</span></a>')
 
 
 def county_disclosure(p):
