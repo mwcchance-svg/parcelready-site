@@ -131,7 +131,7 @@ var PR_API = "https://zohneuvgkdlwbjldnnlp.supabase.co/functions/v1/parcelready-
     }
     var cover = (document.body.dataset.root === "packs" ? "../" : "") + p.cover;
     return '<article class="card' + (wide ? " card-wide" : "") + '">' +
-      '<a href="' + page + '"><img src="' + cover + '" alt="' + p.title + ' data preview cover" loading="lazy"></a>' +
+      '<a href="' + page + '"><img src="' + cover + '" alt="' + p.title + ' data preview cover" loading="lazy" width="' + (p.cover_w || 800) + '" height="' + (p.cover_h || 450) + '"></a>' +
       '<div class="card-body">' +
       '<p class="meta">' + stateName(p.state) + " · " + p.category + "</p>" +
       "<h3>" + p.title + "</h3>" +

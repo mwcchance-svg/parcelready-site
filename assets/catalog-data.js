@@ -174,7 +174,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "November 22, 2026",
@@ -238,7 +240,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "November 16, 2026",
@@ -303,7 +307,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "October 12, 2026 data",
@@ -369,7 +375,9 @@ window.CATALOG = {
     "price": 49,
     "per": "quarter",
     "statewide_price": 199
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "Live city data, refreshed weekly",
@@ -436,7 +444,9 @@ window.CATALOG = {
    },
    "tagline": "6,256 of 7,260 open code compliance service requests with the property owner named and attached",
    "title": "Dallas Open Code Cases, Owner Matched",
-   "trade": "Code Cases"
+   "trade": "Code Cases",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "2026 permit year",
@@ -501,7 +511,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "Tax roll dated November 6, 2026",
@@ -570,7 +582,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "County tax roll, weekly source",
@@ -634,7 +648,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "2026 permit year",
@@ -698,7 +714,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "2026 permit year",
@@ -761,7 +779,9 @@ window.CATALOG = {
    "membership": {
     "price": 39,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "Collin CAD data, November 1, 2026",
@@ -825,7 +845,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-absentee",
@@ -890,7 +912,9 @@ window.CATALOG = {
     "price": 49,
     "per": "quarter",
     "statewide_price": 199
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-commercial",
@@ -953,7 +977,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-high-equity",
@@ -1016,7 +1042,9 @@ window.CATALOG = {
    "membership": {
     "price": 59,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-long-term",
@@ -1080,7 +1108,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-out-of-area",
@@ -1144,7 +1174,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-tired-landlords",
@@ -1207,7 +1239,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "harris-multifamily",
@@ -1271,7 +1305,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "dallas-high-equity",
@@ -1334,7 +1370,9 @@ window.CATALOG = {
    "membership": {
     "price": 59,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "dallas-long-term",
@@ -1397,7 +1435,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "dallas-out-of-area",
@@ -1460,7 +1500,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "dallas-tired-landlords",
@@ -1523,7 +1565,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "dallas-multifamily",
@@ -1587,7 +1631,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "dallas-commercial",
@@ -1650,7 +1696,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "tarrant-high-equity",
@@ -1713,7 +1761,9 @@ window.CATALOG = {
    "membership": {
     "price": 59,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "tarrant-long-term",
@@ -1776,7 +1826,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "tarrant-tired-landlords",
@@ -1840,7 +1892,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "tarrant-multifamily",
@@ -1903,7 +1957,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "tarrant-commercial",
@@ -1962,7 +2018,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "November 6, 2026 tax roll",
@@ -2025,7 +2083,9 @@ window.CATALOG = {
    },
    "tagline": "29,843 Tarrant County residential owners who live out of state",
    "title": "Tarrant County Owners Who Live Elsewhere",
-   "trade": "Out-of-Area Owners"
+   "trade": "Out-of-Area Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "collin-high-equity",
@@ -2087,7 +2147,9 @@ window.CATALOG = {
    "membership": {
     "price": 59,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "collin-long-term",
@@ -2149,7 +2211,9 @@ window.CATALOG = {
    "membership": {
     "price": 49,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "collin-tired-landlords",
@@ -2212,7 +2276,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "collin-multifamily",
@@ -2274,7 +2340,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "id": "collin-commercial",
@@ -2336,7 +2404,9 @@ window.CATALOG = {
    "membership": {
     "price": 79,
     "per": "quarter"
-   }
+   },
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "November 2026 (preliminary roll)",
@@ -2398,7 +2468,9 @@ window.CATALOG = {
    },
    "tagline": "35,338 Collin County residential owners whose mailing address is out of the area: 13,044 out of state and 22,294 elsewhere in Texas",
    "title": "Collin County Owners Who Live Elsewhere",
-   "trade": "Out-of-Area Owners"
+   "trade": "Out-of-Area Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "July 18, 2026 certified roll",
@@ -2461,7 +2533,9 @@ window.CATALOG = {
    },
    "tagline": "47,338 residential owners with modeled equity of 65 percent or more (ESTIMATE)",
    "title": "Travis County High Equity Owners",
-   "trade": "High Equity Owners"
+   "trade": "High Equity Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "July 18, 2026 certified roll",
@@ -2524,7 +2598,9 @@ window.CATALOG = {
    },
    "tagline": "67,591 Travis County owners who have held their property 20 years or more",
    "title": "Travis County Long-Term Owners, 20+ Years",
-   "trade": "Long-Term Owners"
+   "trade": "Long-Term Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "July 18, 2026 certified roll",
@@ -2587,7 +2663,9 @@ window.CATALOG = {
    },
    "tagline": "3,070 properties held by 354 Travis County owners with 5 or more homes, half held since 2015 or earlier",
    "title": "Travis County Tired Landlords",
-   "trade": "Tired Landlords"
+   "trade": "Tired Landlords",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "July 18, 2026 certified roll",
@@ -2650,7 +2728,9 @@ window.CATALOG = {
    },
    "tagline": "13,133 multifamily properties in Travis County, with owner mailing addresses",
    "title": "Travis County Multifamily Owners",
-   "trade": "Multifamily Owners"
+   "trade": "Multifamily Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "July 18, 2026 certified roll",
@@ -2713,7 +2793,9 @@ window.CATALOG = {
    },
    "tagline": "17,423 commercial property owners in Travis County, with mailing addresses",
    "title": "Travis County Commercial Owners",
-   "trade": "Commercial Owners"
+   "trade": "Commercial Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "July 18, 2026 certified roll",
@@ -2776,7 +2858,9 @@ window.CATALOG = {
    },
    "tagline": "34,153 Travis County residential owners whose mailing address is out of the area: 17,731 out of state and 16,422 elsewhere in Texas",
    "title": "Travis County Owners Who Live Elsewhere",
-   "trade": "Out-of-Area Owners"
+   "trade": "Out-of-Area Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "October 16, 2026 county file (2026 Final roll)",
@@ -2838,7 +2922,9 @@ window.CATALOG = {
    },
    "tagline": "78,472 residential owners who live elsewhere: 40,753 out of state, 37,719 elsewhere in Florida",
    "title": "Miami-Dade County Owners Who Live Elsewhere",
-   "trade": "Out-of-Area Owners"
+   "trade": "Out-of-Area Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "October 16, 2026 county file (2026 Final roll)",
@@ -2901,7 +2987,9 @@ window.CATALOG = {
    },
    "tagline": "39,361 multifamily properties with published unit counts: 31,558 at 2 to 4 units, 5,024 at 5 to 19, 2,779 at 20 or more",
    "title": "Miami-Dade County Multifamily Owners",
-   "trade": "Multifamily Owners"
+   "trade": "Multifamily Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "October 16, 2026 county file (2026 Final roll)",
@@ -2963,7 +3051,9 @@ window.CATALOG = {
    },
    "tagline": "38,344 commercial properties with the owner's mailing address, DOR classes 10-39",
    "title": "Miami-Dade County Commercial Owners",
-   "trade": "Commercial Owners"
+   "trade": "Commercial Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "August 4, 2026 county file (2026 StratMap collection)",
@@ -3025,7 +3115,9 @@ window.CATALOG = {
    },
    "tagline": "36,262 Bexar County residential owners whose mailing address is out of the area: 19,899 out of state and 16,363 elsewhere in Texas",
    "title": "Bexar County Owners Who Live Elsewhere",
-   "trade": "Out-of-Area Owners"
+   "trade": "Out-of-Area Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "August 4, 2026 county file (2026 StratMap collection)",
@@ -3086,7 +3178,9 @@ window.CATALOG = {
    },
    "tagline": "10,656 multifamily properties in Bexar County, with owner mailing addresses",
    "title": "Bexar County Multifamily Owners",
-   "trade": "Multifamily Owners"
+   "trade": "Multifamily Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "August 4, 2026 county file (2026 StratMap collection)",
@@ -3147,7 +3241,9 @@ window.CATALOG = {
    },
    "tagline": "27,795 commercial property owners in Bexar County, with mailing addresses",
    "title": "Bexar County Commercial Owners",
-   "trade": "Commercial Owners"
+   "trade": "Commercial Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "Current builds",
@@ -3205,7 +3301,9 @@ window.CATALOG = {
    "metro_id": null,
    "coverage": "Drawn from every live list",
    "refresh_schedule": "Rolls with each source pack's refresh",
-   "membership": null
+   "membership": null,
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "PLUTO 26v3 with the 2027 final assessment roll",
@@ -3268,7 +3366,9 @@ window.CATALOG = {
    },
    "tagline": "126,829 residential owners with modeled equity of 65 percent or more (ESTIMATE)",
    "title": "Kings County High Equity Owners",
-   "trade": "High Equity Owners"
+   "trade": "High Equity Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "PLUTO 26v3 with the 2027 final assessment roll",
@@ -3330,7 +3430,9 @@ window.CATALOG = {
    },
    "tagline": "153,589 residential owners holding since 2005 or earlier",
    "title": "Kings County Long-Term Owners, 20+ Years",
-   "trade": "Long-Term Owners"
+   "trade": "Long-Term Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "PLUTO 26v3 with the 2027 final assessment roll",
@@ -3392,7 +3494,9 @@ window.CATALOG = {
    },
    "tagline": "184,426 multifamily properties with published unit counts of 2 or more",
    "title": "Kings County Multifamily Owners",
-   "trade": "Multifamily Owners"
+   "trade": "Multifamily Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "PLUTO 26v3 with the 2027 final assessment roll",
@@ -3454,7 +3558,9 @@ window.CATALOG = {
    },
    "tagline": "9,429 commercial properties, owner named on every record",
    "title": "Kings County Commercial Owners",
-   "trade": "Commercial Owners"
+   "trade": "Commercial Owners",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "PLUTO 26v3 with the 2027 final assessment roll",
@@ -3517,7 +3623,9 @@ window.CATALOG = {
    },
    "tagline": "3,767 properties held by 438 owners of 5 or more homes, at least half their deeds from 2015 or earlier",
    "title": "Kings County Tired Landlords",
-   "trade": "Tired Landlords"
+   "trade": "Tired Landlords",
+   "cover_w": 800,
+   "cover_h": 450
   },
   {
    "build_date": "PLUTO 26v3 with the 2027 final assessment roll",
@@ -3579,7 +3687,9 @@ window.CATALOG = {
    },
    "tagline": "15,129 properties with overdue city charges aged two years or more, median $3,966 overdue",
    "title": "Kings County Tax Delinquent Properties",
-   "trade": "Tax Delinquent"
+   "trade": "Tax Delinquent",
+   "cover_w": 800,
+   "cover_h": 450
   }
  ],
  "sample_percent": 10,

@@ -24,6 +24,39 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DP = os.path.expanduser("~/workspace/data-products")
 LEAD = os.path.join(DP, "lead-packs")
 
+_SIZE_CACHE = {}
+
+def webp_size(rel):
+    """Intrinsic (width, height) of a WebP file under ROOT, parsed from
+    its header so the build needs no imaging dependency. Stamped onto
+    generated img tags so browsers reserve the right box before the
+    file loads (the layout-shift item from the Nov 27 mobile check)."""
+    if rel in _SIZE_CACHE:
+        return _SIZE_CACHE[rel]
+    size = None
+    try:
+        with open(os.path.join(ROOT, rel), "rb") as fh:
+            head = fh.read(32)
+        if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+            kind = head[12:16]
+            if kind == b"VP8X":
+                size = (int.from_bytes(head[24:27], "little") + 1,
+                        int.from_bytes(head[27:30], "little") + 1)
+            elif kind == b"VP8L":
+                bits = int.from_bytes(head[21:25], "little")
+                size = ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+            elif kind == b"VP8 ":
+                size = (int.from_bytes(head[26:28], "little") & 0x3FFF,
+                        int.from_bytes(head[28:30], "little") & 0x3FFF)
+    except OSError:
+        size = None
+    _SIZE_CACHE[rel] = size
+    return size
+
+def dims(rel):
+    s = webp_size(rel)
+    return f' width="{s[0]}" height="{s[1]}"' if s else ""
+
 with open(os.path.join(ROOT, "catalog.json")) as f:
     CATALOG = json.load(f)
 
@@ -95,7 +128,7 @@ def chrome(prefix, title, description):
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="{prefix}index.html"><img src="{prefix}assets/img/logo.webp" alt="ParcelReady logo"><span>ParcelReady</span></a>
+  <a class="brand" href="{prefix}index.html"><img src="{prefix}assets/img/logo.webp" alt="ParcelReady logo"{dims('assets/img/logo.webp')}><span>ParcelReady</span></a>
   <nav>
     <a href="{prefix}catalog.html">Catalog</a>
     <a href="{prefix}states/index.html">States</a>
@@ -142,7 +175,7 @@ def card_grid(packs, prefix, buyer_line=False):
 def card(p, prefix, wide=False, buyer_line=False):
     asof = fmt_date(p["data_as_of"])
     return f"""<article class="card{' card-wide' if wide else ''}">
-      <a href="{prefix}packs/{p['id']}.html"><img src="{prefix}{p['cover']}" alt="{esc(p['title'])} data preview cover" loading="lazy"></a>
+      <a href="{prefix}packs/{p['id']}.html"><img src="{prefix}{p['cover']}" alt="{esc(p['title'])} data preview cover" loading="lazy"{dims(p['cover'])}></a>
       <div class="card-body">
         <p class="meta">{esc(state_name(p['state']))} · {esc(p['category'])}</p>
         <h3>{esc(p['title'])}</h3>
@@ -917,7 +950,7 @@ def build_pack(p):
       {('<p class="fineprint">' + esc(p['source_line']) + '</p>') if p.get('source_line') else ''}
       {mini_preview(p)}
     </div>
-    <figure class="pack-cover reveal"><img src="../{p['cover']}" alt="{esc(p['title'])} data preview cover"></figure>
+    <figure class="pack-cover reveal"><img src="../{p['cover']}" alt="{esc(p['title'])} data preview cover"{dims(p['cover'])}></figure>
   </div>
 </section>
 {label_plate(p)}
@@ -1352,6 +1385,14 @@ def main():
             build_combo(name, code, cat, urls)
     with open(os.path.join(ROOT, "assets", "catalog-data.js"), "w") as f:
         data = dict(CATALOG)
+        packs = []
+        for p in CATALOG["packs"]:
+            q = dict(p)
+            s = webp_size(p["cover"])
+            if s:
+                q["cover_w"], q["cover_h"] = s
+            packs.append(q)
+        data["packs"] = packs
         data["states"] = [{"name": n, "code": c, "slug": slug(n)} for n, c in STATES]
         data["categories"] = CATEGORIES
         f.write("window.CATALOG = ")

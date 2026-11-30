@@ -248,6 +248,14 @@ footer a:hover { opacity: 1; color: var(--gold-soft); }
   .chip { min-height: 44px; padding-top: 0.72rem; padding-bottom: 0.72rem; }
   a.chip { display: inline-flex; align-items: center; }
   .card .card-links a { display: inline-block; padding-top: 0.65rem; padding-bottom: 0.65rem; }
+  /* Specimen preview tables: keep the row identity in view while the
+     buyer swipes the full schema, and fade the right edge so the
+     scroll affordance reads without a caption. */
+  .preview .table-scroll { box-shadow: inset -28px 0 28px -28px rgba(0, 0, 0, 0.6); }
+  .data-table th:first-child, .data-table td:first-child { position: sticky; left: 0; z-index: 1; }
+  .data-table td:first-child { background: var(--green-950); }
+  .data-table th:first-child { box-shadow: 1px 0 0 var(--line); }
+  .data-table td:first-child { box-shadow: 1px 0 0 var(--line); }
 }
 
 /* ---------- benchmark pass additions ---------- */
