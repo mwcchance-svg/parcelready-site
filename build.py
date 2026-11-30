@@ -549,7 +549,7 @@ def mini_preview(p):
     body = "".join(
         "<tr>" + "".join(td(c, r) for c in cols) + "</tr>"
         for r in d["rows"][:5])
-    total = d.get("sample_total", len(d["rows"]))
+    total = len(d["rows"])
     return f"""
       <div class="mini-preview">
         <p class="mini-head"><span>Live preview · first 5 rows</span><span>{total} preview rows in all</span></p>
@@ -608,7 +608,7 @@ def sample_section(p):
       <div class="wrap">
         <p class="kicker">Free sample, viewable right here</p>
         <h2>Inspect the data before you spend a dollar</h2>
-        <p class="explorer-sub">What you see here is the proof surface: {"the fullest real rows from the delivered file, every field exactly as it ships, with contact details masked on screen. The pack's true coverage rates, for the whole file, are printed on the label above" if kind == "trade" else "real rows from the delivered file, the same fields the pack carries, with contact details masked on screen; the file's full count and source are printed on the label above"}. The free sample file itself, {CATALOG.get("sample_percent", 10)} percent of the full file (15 rows at minimum, 50 at most, the same rule on every pack in the catalog), carries every field exactly as it ships, and it is delivered by email below. Inspect the structure and the counts here; the usable file comes by email.</p>
+        <p class="explorer-sub">What you see here is the proof surface: {"the fullest real rows from the delivered file, every field exactly as it ships, with contact details masked on screen. The pack's true coverage rates, for the whole file, are printed on the label above" if kind == "trade" else "real rows from the delivered file, the same fields the pack carries, with contact details masked on screen; the file's full count and source are printed on the label above"}. The free sample file itself carries {SAMPLE_COUNTS[p["id"]][0]} {noun} drawn from the full file under the sample rule that holds on every pack in the catalog (10 percent of the file, 15 at minimum, 50 at most), every field exactly as it ships, and it is delivered by email below. Inspect the structure and the counts here; the usable file comes by email.</p>
         {"<p class=\"explorer-sub\">The Reach column is the point of the pack: it shows how each business actually takes work, phone first, and names the opening where the web channels are missing. These are the rows the scrapers skip, because there is nothing to scrape. The phone is the route in.</p>" if kind == "trade" else ""}
         <div class="explorer-frame">
           <p class="explorer-frame-head"><span>LIVE PREVIEW · {esc(p['title'].upper())}</span><span>PULLED {esc(fmt_date(p['data_as_of']).upper())}{' · CONTACT DETAILS MASKED' if kind == 'trade' else ''}</span></p>

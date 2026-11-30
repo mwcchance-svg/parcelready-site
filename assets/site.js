@@ -89,8 +89,7 @@ var PR_API = "https://zohneuvgkdlwbjldnnlp.supabase.co/functions/v1/parcelready-
           ? "Preview: " + rows.length + " of " + Number(data.sample_total || data.rows.length).toLocaleString() + " rows, the fullest rows of the full file (" + Number(data.full_total).toLocaleString() + " records)" +
             (data.masked ? ", contact details masked on screen" : "") +
             (data.delivered_total ? " · the delivered free sample is " + data.delivered_total + " rows with every field, by email below" : "")
-          : "Preview: " + rows.length + " of " + Number(data.sample_total || data.rows.length).toLocaleString() + " rows from a " +
-            (data.sample_percent || 10) + "% draw of the full file (" + Number(data.full_total).toLocaleString() + " records)" +
+          : "Preview: " + rows.length + " of " + Number(data.sample_total || data.rows.length).toLocaleString() + " sample rows, drawn from the full file (" + Number(data.full_total).toLocaleString() + " records) under the sample rule (10 percent, 15 at minimum, 50 at most)" +
             (data.masked ? ", contact details masked on screen" : "") +
             (data.delivered_total ? " · the delivered free sample is " + data.delivered_total + " rows with every field, by email below" : "");
       }
