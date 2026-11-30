@@ -148,3 +148,22 @@ currency expression), each caught and corrected in-thread, with the
 assembled md5 as the final guard. If a relay deviates, flag it the
 moment it is noticed, name the exact correct line, and mark the bad
 message DISCARD in a correction that reaches HQ before the paste.
+
+**Relay addendum (Mason's lesson, Nov 28, 2026, deployment 25):** the
+Nov 23 discipline governs how blocks are cut; this governs how they
+are SENT. (1) Copy each block from its block file in the same working
+moment it is sent (cat the file, then transcribe), and check the sent
+text's first and last characters against the file's head and tail
+anchors before sending. Never complete a block from pattern, however
+regular the pattern is: on Nov 28, 2026 the sender's block 5 text ran
+past the block's true boundary (the file ends mid-word inside an
+entry) with a reconstructed tail that finished that entry and three
+more. (2) Every block instruction states the exact ending characters
+the document must show after the append. If the text and the stated
+ending disagree, the receiver stops and asks BEFORE typing; that
+contradiction check is the second check, and it is what caught the
+Nov 28 error with zero damage done. A mismatch is a sender error,
+never waved through. (3) Until the receiver's check settles it, a
+relay failure is reported as unverified, never as fact: the first
+report that night stated a contamination the check then proved had
+never been typed.
